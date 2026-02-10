@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Events | Practice Hub</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-slate-50 text-slate-800 min-h-screen pb-12">
+
+<header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200 px-4 py-4 mb-8">
+    <div class="max-w-4xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-bold tracking-tight text-slate-900">Event Practice Hub</h1>
+            <p class="text-sm text-slate-500">Interact with all sections to master DOM events.</p>
+        </div>
+
+        <div class="flex flex-col items-end gap-2 min-w-[200px]">
+            <div class="flex justify-between w-full text-xs font-semibold text-slate-600 mb-1">
+                <span id="progressText">Progress: 0 / 8</span>
+                <span id="percentText">0%</span>
+            </div>
+            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                <div id="progressBar" class="progress-transition bg-indigo-600 h-full w-0"></div>
+            </div>
+            <button id="resetBtn" class="mt-2 text-xs font-medium text-indigo-600 hover:text-indigo-800">
+                Reset Activity
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-4xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+<!-- Click -->
+<section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col gap-4">
+<h2 class="text-lg font-semibold">Click & Double Click</h2>
+<div class="flex gap-2">
+<button id="clickBtn" class="flex-1 px-4 py-2 bg-slate-900 text-white rounded-lg">Single Click</button>
+<button id="dblClickBtn" class="flex-1 px-4 py-2 border rounded-lg">Double Click</button>
+</div>
+<p id="clickOutput"></p>
+</section>
+
+<!-- Hover -->
+<section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col gap-4">
+<h2 class="text-lg font-semibold">Mouse Hover</h2>
+<div id="hoverBox" class="w-full h-24 bg-slate-100 rounded-xl flex items-center justify-center">
+Hover over me
+</div>
+</section>
+
+<!-- Focus -->
+<section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col gap-4">
+<h2 class="text-lg font-semibold">Focus & Blur</h2>
+<input id="focusInput" type="text" placeholder="Click to focus..." class="border p-2 rounded">
+<p id="focusOutput"></p>
+</section>
+
+<!-- Input -->
+<section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col gap-4">
+<h2 class="text-lg font-semibold">Input & Change</h2>
+<input id="liveInput" type="text" class="border p-2 rounded">
+<p id="liveOutput"></p>
+
+<select id="selectInput" class="border p-2 rounded">
+<option value="">Choose</option>
+<option value="Modern Design">Modern Design</option>
+<option value="Clean Code">Clean Code</option>
+</select>
+<p id="selectOutput"></p>
+</section>
+
+<!-- Keyboard -->
+<section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col gap-4">
+<h2 class="text-lg font-semibold">Keyboard</h2>
+<input id="keyInput" type="text" class="border p-2 rounded">
+<div id="keyOutput"></div>
+</section>
+
+<!-- Scroll -->
+<section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col gap-4">
+<h2 class="text-lg font-semibold">Scroll</h2>
+<div id="scrollCard" class="h-32 overflow-y-auto border p-4">
+<div class="h-[300px] flex flex-col justify-between">
+<p>Scroll...</p>
+<p>Keep going...</p>
+<p>Bottom reached</p>
+</div>
+</div>
+<p id="scrollOutput"></p>
+</section>
+
+<!-- Context -->
+<section id="contextCard" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col gap-4">
+<h2 class="text-lg font-semibold">Context Menu</h2>
+<div id="contextBox" class="w-full h-24 bg-indigo-50 flex items-center justify-center">
+Right Click Me
+</div>
+<p id="contextOutput"></p>
+</section>
+
+<!-- Delegation -->
+<section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col gap-4">
+<h2 class="text-lg font-semibold">Delegation</h2>
+<ul id="delegationList">
+<li>Dynamic Item 1</li>
+<li>Dynamic Item 2</li>
+</ul>
+<button id="addItemBtn">+ Add New Item</button>
+<p id="delegationOutput"></p>
+</section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
